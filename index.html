@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BerryBloom ♡ — Coquette Lace & Ribbon Period Tracker</title>
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', 'Quicksand', 'sans-serif'],
+            display: ['Quicksand', 'Nunito', 'sans-serif'],
+          },
+          colors: {
+            bgBase: 'var(--bg-base)',
+            cardBg: 'var(--card-bg)',
+            borderSoft: 'var(--border-soft)',
+            laceColor: 'var(--lace-color)',
+            primary: 'var(--primary)',
+            primaryHover: 'var(--primary-hover)',
+            primaryLight: 'var(--primary-light)',
+            ribbonMid: 'var(--ribbon-mid)',
+            accentSoft: 'var(--accent-soft)',
+            accentText: 'var(--accent-text)',
+            cocoa: 'var(--text-main)',
+            cocoaMuted: 'var(--text-muted)',
+          },
+          boxShadow: {
+            coquette: '0 12px 30px -4px var(--shadow-color), 0 0 0 2px var(--lace-color)',
+            bubbly: '0 4px 16px -2px var(--shadow-color)',
+            ribbon: '0 4px 10px -1px var(--shadow-color)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Theme 1: Strawberry Lace (Default) */
+    :root, [data-theme="strawberry"] {
+      --bg-base: #FFF5F8;
+      --card-bg: #FFFDFE;
+      --border-soft: #FFC9DC;
+      --lace-color: #FFE4EE;
+      --primary: #FF709D;
+      --primary-hover: #F25788;
+      --primary-light: #FFE6F0;
+      --ribbon-mid: #FFB3CC;
+      --accent-soft: #E9F7F0;
+      --accent-text: #4A8268;
+      --text-main: #593845;
+      --text-muted: #94707E;
+      --shadow-color: rgba(255, 112, 157, 0.16);
+      --gingham-a: rgba(255, 198, 220, 0.22);
+      --gingham-b: rgba(255, 226, 238, 0.25);
+    }
+
+    /* Theme 2: Matcha Ribbon */
+    [data-theme="matcha"] {
+      --bg-base: #F6FBF4;
+      --card-bg: #FEFFFD;
+      --border-soft: #CBE6C8;
+      --lace-color: #E2F2E0;
+      --primary: #6EB07E;
+      --primary-hover: #589B68;
+      --primary-light: #E4F5E6;
+      --ribbon-mid: #B4DCBC;
+      --accent-soft: #FFF3DA;
+      --accent-text: #966D25;
+      --text-main: #3C5043;
+      --text-muted: #738B7B;
+      --shadow-color: rgba(110, 176, 126, 0.16);
+      --gingham-a: rgba(196, 230, 192, 0.24);
+      --gingham-b: rgba(226, 244, 224, 0.28);
+    }
+
+    /* Theme 3: Lavender Chiffon */
+    [data-theme="lavender"] {
+      --bg-base: #F8F5FF;
+      --card-bg: #FEFDFF;
+      --border-soft: #DECFFF;
+      --lace-color: #EDE4FF;
+      --primary: #9B7EF2;
+      --primary-hover: #8465E3;
+      --primary-light: #EFE8FF;
+      --ribbon-mid: #CBB7FF;
+      --accent-soft: #FFEAF4;
+      --accent-text: #A65277;
+      --text-main: #473B61;
+      --text-muted: #82759C;
+      --shadow-color: rgba(155, 126, 242, 0.16);
+      --gingham-a: rgba(214, 198, 255, 0.23);
+      --gingham-b: rgba(236, 228, 255, 0.28);
+    }
+
+    /* Soft Pastel Gingham + Polka Dot Background */
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-tap-highlight-color: transparent;
+      background-image:
+        radial-gradient(var(--border-soft) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, var(--gingham-a) 50%, transparent 50%),
+        linear-gradient(var(--gingham-b) 50%, transparent 50%);
+      background-size: 28px 28px, 44px 44px, 44px 44px;
+      background-position: 0 0, 0 0, 0 0;
+    }
+
+    /* =========================================================
+       COQUETTE LACE TRIMS, SCALLOPED FRILLS & EYELET BORDERS
+       ========================================================= */
+    .lace-card {
+      position: relative;
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-soft);
+      box-shadow:
+        0 12px 28px -6px var(--shadow-color),
+        inset 0 0 0 4px var(--lace-color);
+    }
+
+    /* Top & bottom scalloped eyelet lace strip */
+    .lace-frill-top {
+      height: 14px;
+      width: 100%;
+      background-image: radial-gradient(circle at 12px 14px, var(--card-bg) 9px, var(--border-soft) 9.5px, var(--border-soft) 11px, transparent 11.5px);
+      background-size: 24px 14px;
+      background-repeat: repeat-x;
+    }
+
+    .lace-frill-bottom {
+      height: 16px;
+      width: 100%;
+      background-image:
+        radial-gradient(circle at 12px 5px, var(--bg-base) 2.2px, transparent 2.6px),
+        radial-gradient(circle at 12px 0px, var(--card-bg) 9.5px, var(--border-soft) 10px, var(--border-soft) 11.5px, transparent 12px);
+      background-size: 24px 16px;
+      background-repeat: repeat-x;
+    }
+
+    /* Delicate stitched lace inner frame */
+    .stitched-lace {
+      border: 1.5px dashed var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    /* Ribbon-Tail Banner */
+    .ribbon-banner {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, var(--primary-light) 0%, var(--lace-color) 100%);
+      border: 1.5px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 0.3rem 1.15rem;
+      border-radius: 9999px;
+      box-shadow: 0 3px 10px -2px var(--shadow-color);
+    }
+    .ribbon-banner::before,
+    .ribbon-banner::after {
+      content: '🎀';
+      font-size: 0.8rem;
+    }
+
+    /* Cute custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-soft);
+      border-radius: 9999px;
+    }
+
+    /* Bubbly calendar day cells */
+    .cal-day {
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .cal-day:hover {
+      transform: translateY(-2px) scale(1.03);
+    }
+    .cal-day:active {
+      transform: scale(0.92);
+    }
+
+    /* Modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .modal-panel {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    /* Gentle floating & bow sway animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes bowWiggle {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50% { transform: rotate(4deg) scale(1.06); }
+    }
+    .animate-bow {
+      animation: bowWiggle 3s ease-in-out infinite;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(1.07); opacity: 0.2; }
+    }
+    .hero-halo {
+      animation: softPulse 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-primaryLight selection:text-primary">
+
+  <!-- Kawaii Lace & Bow Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3">
+    <div class="bg-cardBg border-2 border-primary text-cocoa px-5 py-2.5 rounded-full shadow-coquette text-xs sm:text-sm font-extrabold flex items-center gap-2">
+      <span>🎀</span>
+      <span id="toastMessage">Saved ♡(˶˃ ᵕ ˂˶)♡</span>
+      <span>♡</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header with Scalloped Eyelet Lace Trim -->
+  <header class="sticky top-0 z-30">
+    <div class="bg-cardBg/95 backdrop-blur-md border-b border-borderSoft">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-18 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Cute Kaomoji & Bow Mascot Emblem -->
+          <div class="relative px-3 py-1.5 rounded-2xl bg-primaryLight border-2 border-dashed border-primary text-primary font-display font-bold text-xs sm:text-sm shadow-bubbly select-none">
+            <span>ʕ⸝⸝⸝˙Ⱉ˙ʔ ♡</span>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-display font-bold tracking-tight text-cocoa leading-none flex items-center gap-1.5">
+              <span>BerryBloom</span>
+              <span class="text-primary">♡</span>
+              <!-- Mini SVG Satin Bow -->
+              <svg class="w-6 h-5 text-primary animate-bow inline-block" viewBox="0 0 48 36" fill="none" aria-hidden="true">
+                <path d="M24 18C18 10 6 6 4 15C2 24 15 24 24 18Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M24 18C30 10 42 6 44 15C46 24 33 24 24 18Z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                <path d="M21 20L13 33L19 30L22 34L24 21" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M27 20L35 33L29 30L26 34L24 21" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="20" y="14" width="8" height="8" rx="4" fill="var(--card-bg)" stroke="currentColor" stroke-width="2.5"/>
+              </svg>
+            </h1>
+            <p class="text-[11px] sm:text-xs text-cocoaMuted font-bold mt-0.5">
+              (*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ Cozy Lace Cycle Diary つ♡⊂
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-extrabold text-accentText bg-accentSoft px-3.5 py-1.5 rounded-full border border-borderSoft">
+            <span>🔒</span>
+            <span>Private & Local ૮ ˶ᵔ ᵕ ᵔ˶ ა</span>
+          </span>
+          <button id="openSettingsBtn" aria-label="Settings and Pastel Lace Themes" class="px-3.5 py-2 rounded-2xl bg-primaryLight hover:brightness-95 border-2 border-borderSoft text-cocoa font-extrabold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-bubbly active:scale-95">
+            <span>🎀</span>
+            <span>Settings</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Delicate Scalloped Eyelet Lace Skirt Under Header -->
+    <div class="lace-frill-bottom opacity-95 pointer-events-none"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+
+    <!-- Top Section: Lace Hero Cycle Card + Interactive Kaomoji Buddy & Phase Companion -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+      <!-- Hero Cycle Status Lace Card -->
+      <div class="lg:col-span-7 lace-card rounded-[2.2rem] p-6 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <!-- Decorative Corner Satin Bow SVGs -->
+        <svg class="w-11 h-9 text-primary/75 absolute top-2.5 right-3 pointer-events-none animate-bow" viewBox="0 0 48 36" fill="none" aria-hidden="true">
+          <path d="M24 18C18 10 6 6 4 15C2 24 15 24 24 18Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M24 18C30 10 42 6 44 15C46 24 33 24 24 18Z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M21 20L13 33L19 30L22 34L24 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M27 20L35 33L29 30L26 34L24 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="18" r="4" fill="var(--card-bg)" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <span class="absolute bottom-3 right-4 text-xs font-bold text-primary/70 pointer-events-none select-none">୨୧ ‧₊˚ ⋅</span>
+
+        <!-- Circular Lace-Trimmed Cycle Day Medallion -->
+        <div class="relative flex items-center justify-center shrink-0">
+          <div class="w-48 h-48 rounded-full bg-primaryLight hero-halo absolute"></div>
+          <!-- Outer Scalloped Lace Ring -->
+          <div class="w-44 h-44 rounded-full border-4 border-dotted border-primary/60 p-1.5 flex items-center justify-center relative z-10 animate-float">
+            <div class="w-full h-full rounded-full bg-gradient-to-b from-white via-primaryLight/60 to-primaryLight border-2 border-primary flex flex-col items-center justify-center text-center p-3 shadow-bubbly">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-primary">୨୧ Cycle Day ୨୧</span>
+              <span id="heroCycleDay" class="text-3xl sm:text-4xl font-display font-bold text-cocoa my-0.5">Day 1 ♡</span>
+              <span id="heroPhaseBadge" class="text-[11px] font-extrabold px-3 py-0.5 rounded-full bg-primary text-white shadow-2xs">
+                Cozy Start 🌸
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Greeting, Countdown & Ribbon Action Buttons -->
+        <div class="flex-1 text-center sm:text-left z-10 space-y-3">
+          <div>
+            <p id="todayDateLabel" class="text-xs font-extrabold text-cocoaMuted uppercase tracking-wide"></p>
+            <h2 id="heroHeadline" class="text-xl sm:text-2xl font-display font-bold text-cocoa mt-1">
+              Welcome to BerryBloom ♡
+            </h2>
+            <p id="heroSubtext" class="text-sm text-cocoaMuted font-semibold mt-1 leading-relaxed">
+              Tap any day on the lace calendar or log today to start your cozy diary つ♡⊂
+            </p>
+          </div>
+
+          <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+            <button id="logTodayBtn" class="px-5 py-3 rounded-2xl bg-primary hover:bg-primaryHover active:scale-95 text-white font-extrabold text-sm shadow-ribbon border border-white/40 transition-all flex items-center gap-1.5">
+              <span>💌 Log Today ♡</span>
+            </button>
+            <button id="quickPeriodToggleBtn" class="px-4 py-3 rounded-2xl bg-primaryLight hover:brightness-95 text-primary font-extrabold text-sm border-2 border-dashed border-primary/70 transition-all active:scale-95">
+              Log Period Today 🎀
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Top Column: Interactive Kaomoji Buddy + Phase Companion -->
+      <div class="lg:col-span-5 lace-card rounded-[2.2rem] p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+        <div>
+          <!-- Ribbon Banner Header -->
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="ribbon-banner text-xs font-extrabold uppercase tracking-wider">
+              <span>Phase Companion</span>
+            </span>
+            <span id="wellnessPhaseName" class="text-xs font-extrabold text-primary bg-primaryLight px-3 py-1 rounded-full border border-borderSoft">
+              Daily Hug ♡
+            </span>
+          </div>
+
+          <!-- Interactive Kaomoji Buddy Box (Tap to Cheer!) -->
+          <button id="kaomojiBuddyBtn" type="button" title="Tap me for a cute cheer!" class="w-full p-3.5 rounded-3xl bg-bgBase hover:bg-primaryLight/60 stitched-lace mb-3.5 text-center transition-all active:scale-95 group cursor-pointer">
+            <p id="wellnessKaomoji" class="text-base sm:text-lg font-display font-bold text-cocoa group-hover:scale-105 transition-transform">
+              ♡(˶˃ ᵕ ˂˶)♡ Cozy Vibes ✨
+            </p>
+            <p id="buddyCheerCaption" class="text-[11px] font-bold text-primary mt-1">
+              (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ Tap buddy for extra hugs!
+            </p>
+          </button>
+
+          <p id="wellnessBody" class="text-sm text-cocoa/90 font-semibold leading-relaxed">
+            Every body blooms at its own gentle rhythm. Wrap up in something cozy, sip warm tea, and check in with your heart today!
+          </p>
+        </div>
+
+        <!-- Cute Self-Care Lace Pill Badges -->
+        <div id="wellnessTipsList" class="mt-4 pt-3.5 border-t-2 border-dotted border-borderSoft flex flex-wrap gap-2">
+          <span class="text-xs font-bold bg-primaryLight/80 text-cocoa px-3 py-1.5 rounded-full border border-borderSoft">🍵 Warm tea</span>
+          <span class="text-xs font-bold bg-primaryLight/80 text-cocoa px-3 py-1.5 rounded-full border border-borderSoft">🧸 Cozy rest</span>
+          <span class="text-xs font-bold bg-primaryLight/80 text-cocoa px-3 py-1.5 rounded-full border border-borderSoft">🍓 Sweet snacks</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Middle & Bottom Section: Lace-Framed Monthly Calendar + Ribbon Stats & History -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Interactive Lace-Framed Monthly Calendar Card -->
+      <div class="lg:col-span-7 lace-card rounded-[2.2rem] p-5 sm:p-7 relative">
+        <!-- Decorative Top Lace Divider -->
+        <div class="flex items-center justify-center gap-2 text-xs text-primary/70 font-bold mb-3 select-none">
+          <span>୨୧ ‧₊˚ ⋅ 🍓 ⋅ ˚₊‧ ୨୧</span>
+        </div>
+
+        <!-- Calendar Header Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 id="calendarMonthYear" class="text-lg sm:text-xl font-display font-bold text-cocoa flex items-center gap-2">
+              <span>December 2026</span>
+            </h2>
+            <p class="text-xs font-semibold text-cocoaMuted">Tap any date to open your lace diary check-in 💌</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="prevMonthBtn" aria-label="Previous month" class="px-3 h-9 rounded-2xl bg-bgBase border-2 border-borderSoft hover:bg-primaryLight text-cocoa text-xs font-extrabold flex items-center justify-center transition-colors active:scale-95">
+              &lt; Prev
+            </button>
+            <button id="todayMonthBtn" class="px-3.5 h-9 rounded-2xl bg-primaryLight hover:brightness-95 border-2 border-dashed border-primary/60 text-xs font-extrabold text-primary transition-all active:scale-95">
+              Today 🎀
+            </button>
+            <button id="nextMonthBtn" aria-label="Next month" class="px-3 h-9 rounded-2xl bg-bgBase border-2 border-borderSoft hover:bg-primaryLight text-cocoa text-xs font-extrabold flex items-center justify-center transition-colors active:scale-95">
+              Next &gt;
+            </button>
+          </div>
+        </div>
+
+        <!-- Inner Lace Calendar Frame -->
+        <div class="p-3 sm:p-4 rounded-3xl bg-bgBase/75 border-2 border-dashed border-borderSoft">
+          <!-- Weekday Headers -->
+          <div class="grid grid-cols-7 gap-1.5 text-center mb-2">
+            <span class="text-xs font-extrabold text-primary py-1">Sun</span>
+            <span class="text-xs font-extrabold text-cocoaMuted py-1">Mon</span>
+            <span class="text-xs font-extrabold text-cocoaMuted py-1">Tue</span>
+            <span class="text-xs font-extrabold text-cocoaMuted py-1">Wed</span>
+            <span class="text-xs font-extrabold text-cocoaMuted py-1">Thu</span>
+            <span class="text-xs font-extrabold text-cocoaMuted py-1">Fri</span>
+            <span class="text-xs font-extrabold text-primary py-1">Sat</span>
+          </div>
+
+          <!-- Calendar Days Grid -->
+          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Kawaii & Kaomoji Calendar Legend -->
+        <div class="mt-5 pt-4 border-t-2 border-dotted border-borderSoft flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-2 text-xs font-bold text-cocoaMuted">
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-primary text-white text-[10px] inline-flex items-center justify-center shadow-2xs">♡</span>
+            <span>Period つ♡⊂</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full border-2 border-dashed border-primary bg-primaryLight/70 text-[10px] inline-flex items-center justify-center">🌸</span>
+            <span>Predicted</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-accentSoft border border-borderSoft text-[10px] inline-flex items-center justify-center">✨</span>
+            <span>Sparkle / Fertile</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-cocoa inline-block"></span>
+            <span>Diary Note 💌</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Ribbon Cycle Averages & Period History -->
+      <div class="lg:col-span-5 space-y-6">
+
+        <!-- Cycle Averages Lace Card -->
+        <div class="lace-card rounded-[2.2rem] p-6 relative">
+          <div class="flex items-center justify-between mb-4">
+            <span class="ribbon-banner text-sm font-display font-bold">
+              <span>Cycle Averages</span>
+            </span>
+            <span id="statsSourceBadge" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-primaryLight text-primary border border-borderSoft">
+              Baseline ♡
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3.5">
+            <div class="p-4 rounded-3xl bg-primaryLight/70 border-2 border-dashed border-primary/50 text-center">
+              <span class="text-xs font-extrabold text-primary block mb-1">୨୧ ʕ⸝⸝⸝˙Ⱉ˙ʔ ୨୧</span>
+              <span class="text-xs font-bold text-cocoaMuted block">Avg. Cycle</span>
+              <div class="mt-0.5 flex items-baseline justify-center gap-1">
+                <span id="avgCycleLengthVal" class="text-2xl font-display font-bold text-cocoa">28</span>
+                <span class="text-xs font-bold text-cocoaMuted">days</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-3xl bg-accentSoft/85 border-2 border-dashed border-accentText/35 text-center">
+              <span class="text-xs font-extrabold text-accentText block mb-1">🍓 (っ˘ω˘ς)♡</span>
+              <span class="text-xs font-bold text-cocoaMuted block">Avg. Period</span>
+              <div class="mt-0.5 flex items-baseline justify-center gap-1">
+                <span id="avgPeriodLengthVal" class="text-2xl font-display font-bold text-cocoa">5</span>
+                <span class="text-xs font-bold text-cocoaMuted">days</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Period History Ribbon List Card -->
+        <div class="lace-card rounded-[2.2rem] p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="ribbon-banner text-sm font-display font-bold">
+                <span>Ribbon History</span>
+              </span>
+              <p class="text-xs font-semibold text-cocoaMuted mt-1.5">Your cozy past cycles (*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ</p>
+            </div>
+            <span id="cycleCountBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-primaryLight text-primary border border-borderSoft">
+              0 cycles ♡
+            </span>
+          </div>
+
+          <div id="cycleHistoryList" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Sweet Lace-Trimmed Privacy & Disclaimer Footer -->
+  <footer class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 mt-4 text-center">
+    <div class="inline-block lace-card rounded-3xl px-5 py-3.5 max-w-2xl">
+      <p class="text-xs text-cocoaMuted font-semibold leading-relaxed">
+        <strong class="font-extrabold text-cocoa">Cozy Wellness Note つ♡⊂:</strong> Cycle countdowns and phase tips are friendly personal estimates based on your logged dates, not medical advice. Every body blooms at its own pace—chat with a trusted healthcare provider or parent/guardian if you ever have questions! All notes stay privately on your device 🌸🎀
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- COQUETTE LACE DAILY CHECK-IN MODAL / DRAWER               -->
+  <!-- ========================================================= -->
+  <div id="logModal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="logModalBackdrop" class="fixed inset-0 bg-cocoa/35 backdrop-blur-xs modal-backdrop opacity-0"></div>
+
+    <div id="logModalPanel" class="relative z-10 w-full sm:max-w-lg bg-bgBase rounded-t-[2.2rem] sm:rounded-[2.2rem] shadow-2xl border-2 border-borderSoft max-h-[92vh] flex flex-col modal-panel translate-y-6 opacity-0 overflow-hidden">
+      <!-- Header with Lace Frill -->
+      <div class="bg-cardBg shrink-0">
+        <div class="px-6 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-primary flex items-center gap-1.5">
+              <span>🎀 Daily Lace Check-In</span>
+              <span>♡(˶˃ ᵕ ˂˶)♡</span>
+            </span>
+            <h3 id="logModalDateTitle" class="text-lg font-display font-bold text-cocoa mt-0.5">Saturday, Dec 5, 2026</h3>
+          </div>
+          <button id="closeLogModalBtn" aria-label="Close daily log" class="w-9 h-9 rounded-2xl bg-primaryLight/70 hover:bg-primaryLight border border-borderSoft text-cocoa font-bold flex items-center justify-center transition-colors">
+            ✕
+          </button>
+        </div>
+        <div class="lace-frill-bottom"></div>
+      </div>
+
+      <!-- Scrollable Form -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+
+        <!-- Flow Intensity Selector with Kaomojis -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft shadow-2xs">
+          <label class="block text-sm font-extrabold text-cocoa mb-2.5">Period Flow 🍓 ୨୧</label>
+          <div id="flowSelector" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Mood Chips with Kaomojis -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft shadow-2xs">
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="text-sm font-extrabold text-cocoa">Heart & Moods 🌸</label>
+            <span class="text-[11px] font-bold text-primary">Pick any ♡</span>
+          </div>
+          <div id="moodChips" class="flex flex-wrap gap-2">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Symptom Chips -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft shadow-2xs">
+          <div class="flex items-center justify-between mb-2.5">
+            <label class="text-sm font-extrabold text-cocoa">Body Check-In 🧸</label>
+            <span class="text-[11px] font-bold text-primary">Pick any ♡</span>
+          </div>
+          <div id="symptomChips" class="flex flex-wrap gap-2">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Personal Diary Note -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft shadow-2xs">
+          <label for="dailyNotesInput" class="block text-sm font-extrabold text-cocoa mb-2">Dear Diary 💌...</label>
+          <textarea id="dailyNotesInput" rows="3" placeholder="Dear Diary 💌... Write your sweet thoughts or self-care notes here つ♡⊂" class="w-full rounded-2xl bg-bgBase border-2 border-dashed border-borderSoft focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none p-3.5 text-sm font-semibold text-cocoa placeholder:text-cocoaMuted/75 transition-all resize-none"></textarea>
+        </div>
+
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="px-6 py-4 bg-cardBg border-t-2 border-dotted border-borderSoft flex items-center justify-between gap-3 shrink-0">
+        <button id="clearDayLogBtn" type="button" class="px-3.5 py-2.5 rounded-2xl text-xs font-extrabold text-cocoaMuted hover:text-primary hover:bg-primaryLight/50 transition-colors">
+          Clear Day (•́ᴗ•̀)
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="cancelLogModalBtn" type="button" class="px-4 py-2.5 rounded-2xl border-2 border-borderSoft text-sm font-bold text-cocoa hover:bg-bgBase transition-colors">
+            Cancel
+          </button>
+          <button id="saveDayLogBtn" type="button" class="px-6 py-2.5 rounded-2xl bg-primary hover:bg-primaryHover text-white text-sm font-extrabold shadow-ribbon transition-all active:scale-95">
+            Save Check-In 🎀♡
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SETTINGS, COQUETTE THEMES & PRIVACY MODAL                 -->
+  <!-- ========================================================= -->
+  <div id="settingsModal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="settingsModalBackdrop" class="fixed inset-0 bg-cocoa/35 backdrop-blur-xs modal-backdrop opacity-0"></div>
+
+    <div id="settingsModalPanel" class="relative z-10 w-full sm:max-w-md bg-bgBase rounded-t-[2.2rem] sm:rounded-[2.2rem] shadow-2xl border-2 border-borderSoft max-h-[92vh] flex flex-col modal-panel translate-y-6 opacity-0 overflow-hidden">
+      <div class="bg-cardBg shrink-0">
+        <div class="px-6 py-4 flex items-center justify-between">
+          <h3 class="text-lg font-display font-bold text-cocoa flex items-center gap-1.5">
+            <span>🎀 Coquette Settings</span>
+            <span class="text-primary text-sm">(*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ</span>
+          </h3>
+          <button id="closeSettingsBtn" aria-label="Close settings" class="w-9 h-9 rounded-2xl bg-primaryLight/70 hover:bg-primaryLight border border-borderSoft text-cocoa font-bold flex items-center justify-center transition-colors">
+            ✕
+          </button>
+        </div>
+        <div class="lace-frill-bottom"></div>
+      </div>
+
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5">
+
+        <!-- Coquette Pastel Lace Theme Switcher -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft space-y-3">
+          <label class="block text-sm font-extrabold text-cocoa">Pastel Lace & Ribbon Theme 🎨🎀</label>
+          <div id="themeSelector" class="grid grid-cols-3 gap-2">
+            <button type="button" data-theme-choice="strawberry" class="p-2.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#FF709D] border-2 border-dashed border-[#FFE4EE] inline-flex items-center justify-center text-white text-xs">♡</span>
+              <span class="text-xs font-extrabold leading-tight">Strawberry Lace</span>
+            </button>
+            <button type="button" data-theme-choice="matcha" class="p-2.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#6EB07E] border-2 border-dashed border-[#E2F2E0] inline-flex items-center justify-center text-white text-xs">୨୧</span>
+              <span class="text-xs font-extrabold leading-tight">Matcha Ribbon</span>
+            </button>
+            <button type="button" data-theme-choice="lavender" class="p-2.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center gap-1.5">
+              <span class="w-7 h-7 rounded-full bg-[#9B7EF2] border-2 border-dashed border-[#EDE4FF] inline-flex items-center justify-center text-white text-xs">✿</span>
+              <span class="text-xs font-extrabold leading-tight">Lavender Chiffon</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cycle Sliders -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft space-y-4">
+          <div>
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="settingCycleLength" class="text-sm font-extrabold text-cocoa">Default Cycle Length</label>
+              <span id="settingCycleLengthDisplay" class="text-xs font-extrabold text-primary bg-primaryLight px-2.5 py-1 rounded-full border border-borderSoft">28 days</span>
+            </div>
+            <input id="settingCycleLength" type="range" min="21" max="45" value="28" class="w-full accent-primary cursor-pointer">
+            <p class="text-[11px] font-semibold text-cocoaMuted mt-1">Used until you log 2+ cycles (21–45 days).</p>
+          </div>
+
+          <div class="pt-3 border-t-2 border-dotted border-borderSoft">
+            <div class="flex justify-between items-center mb-1.5">
+              <label for="settingPeriodLength" class="text-sm font-extrabold text-cocoa">Default Period Length</label>
+              <span id="settingPeriodLengthDisplay" class="text-xs font-extrabold text-primary bg-primaryLight px-2.5 py-1 rounded-full border border-borderSoft">5 days</span>
+            </div>
+            <input id="settingPeriodLength" type="range" min="2" max="10" value="5" class="w-full accent-primary cursor-pointer">
+            <p class="text-[11px] font-semibold text-cocoaMuted mt-1">Typical bleeding days per period (2–10 days).</p>
+          </div>
+        </div>
+
+        <!-- Privacy & Demo Data Tools -->
+        <div class="bg-cardBg p-4 rounded-3xl border-2 border-borderSoft space-y-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-cocoa flex items-center gap-1.5">
+              <span>🔒 Local Privacy & Demo ૮ ˶ᵔ ᵕ ᵔ˶ ა</span>
+            </h4>
+            <p class="text-xs font-semibold text-cocoaMuted mt-1 leading-relaxed">
+              No accounts, no cloud, no tracking! Everything stays tucked safely inside this browser.
+            </p>
+          </div>
+
+          <div class="pt-1 flex flex-col sm:flex-row gap-2">
+            <button id="loadDemoDataBtn" type="button" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-primaryLight hover:brightness-95 text-primary border-2 border-dashed border-primary/60 text-xs font-extrabold transition-all">
+              Load Cute Demo ✨🎀
+            </button>
+            <button id="clearAllDataBtn" type="button" class="flex-1 px-3.5 py-2.5 rounded-2xl bg-bgBase hover:bg-red-50 text-red-500 border border-red-200 text-xs font-extrabold transition-colors">
+              Reset All Data
+            </button>
+          </div>
+
+          <!-- Inline 2-step reset confirmation -->
+          <div id="clearConfirmBox" class="hidden p-3 rounded-2xl bg-red-50 border border-red-200 text-xs text-red-700 space-y-2">
+            <p class="font-bold">Erase all logged days and diary notes? This cannot be undone (｡•́︿•̀｡)</p>
+            <div class="flex justify-end gap-2">
+              <button id="cancelClearAllBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-gray-200 text-cocoa font-bold">Keep Logs ♡</button>
+              <button id="confirmClearAllBtn" type="button" class="px-3 py-1.5 rounded-xl bg-red-500 text-white font-bold">Yes, Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-cardBg border-t-2 border-dotted border-borderSoft flex justify-end shrink-0">
+        <button id="saveSettingsBtn" type="button" class="px-6 py-2.5 rounded-2xl bg-primary hover:bg-primaryHover text-white text-sm font-extrabold shadow-ribbon transition-all active:scale-95">
+          All Done 🎀♡
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC                                         -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------------------------------------------------------
+      // Coquette Kawaii Constants, Kaomojis & Options
+      // ---------------------------------------------------------
+      const STORAGE_KEY = 'berrybloom_coquette_v2';
+
+      const FLOW_LEVELS = [
+        { id: 'none', label: 'None', icon: '🤍', kaomoji: '(˶ᵔ ᵕ ᵔ˶)' },
+        { id: 'spotting', label: 'Spotting', icon: '💧', kaomoji: '(•́ᴗ•̀)' },
+        { id: 'light', label: 'Light', icon: '🍓', kaomoji: '(っ˘ω˘ς)' },
+        { id: 'medium', label: 'Medium', icon: '🍒', kaomoji: '(｡•́︿•̀｡)' },
+        { id: 'heavy', label: 'Heavy', icon: '🌹', kaomoji: 'つ♡⊂' },
+      ];
+
+      const MOOD_OPTIONS = [
+        { id: 'Happy', emoji: '♡(˶˃ ᵕ ˂˶)♡' },
+        { id: 'Cozy', emoji: '(っ˘ω˘ς)' },
+        { id: 'Sleepy', emoji: '(ᴗ˳ᴗ) zZ' },
+        { id: 'Sensitive', emoji: '(｡•́︿•̀｡)' },
+        { id: 'Energetic', emoji: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧' },
+        { id: 'Sweet Cravings', emoji: '🍰(´,,•ω•,,)♡' },
+      ];
+
+      const SYMPTOM_OPTIONS = [
+        { id: 'Cramps', emoji: '🧸' },
+        { id: 'Bloating', emoji: '☁️' },
+        { id: 'Headache', emoji: '💫' },
+        { id: 'Fatigue', emoji: '🍵' },
+        { id: 'Backache', emoji: '🛌' },
+        { id: 'Glowing', emoji: '✨' },
+      ];
+
+      const KAOMOJI_CHEERS = [
+        { face: 'つ♡⊂ Sending you a warm squishy hug! ♡', sub: 'You are doing amazing today 🎀' },
+        { face: 'ʕ⸝⸝⸝˙Ⱉ˙ʔ Remember to drink some water & rest! 💧', sub: 'Stay hydrated, little berry 🍓' },
+        { face: '૮ ˶ᵔ ᵕ ᵔ˶ ა You deserve extra sweet treats today! 🍰', sub: 'Be gentle with your heart ♡' },
+        { face: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ Sprinkling cozy sparkles on you! ✨', sub: 'Take things one soft step at a time 🌸' },
+        { face: '(*ᴗ͈ˬᴗ͈)ꕤ*.ﾟ Proud of you for checking in today! 💌', sub: 'Your wellness matters so much ୨୧' },
+        { face: '(´,,•ω•,,)♡ Blanket burrito + warm tea time! 🍵', sub: 'Cozy mode officially activated 🧸' },
+        { face: '(っ˘ω˘ς)♡ Take a deep, slow, comfy breath~ 🌸', sub: 'Everything is blooming at its own pace ✨' },
+      ];
+
+      const PHASE_COMPANION = {
+        Menstrual: {
+          kaomoji: 'つ♡⊂ Cozy Blanket Mode 🧸',
+          badge: 'Menstrual 🎀',
+          body: 'Time to wrap up in your softest blanket! Warm herbal tea, a heating pad, iron-rich snacks, and extra naps are your best friends right now.',
+          tips: ['🍵 Warm tea', '🧸 Heating pad & rest', '🍫 Sweet comfort']
+        },
+        Follicular: {
+          kaomoji: 'ʕ⸝⸝⸝˙Ⱉ˙ʔ Fresh Sprout 🌸',
+          badge: 'Follicular 🌱',
+          body: 'Energy is gently blooming again! You may feel brighter, clearer, and ready for fun creative projects, walks, or hanging out with friends.',
+          tips: ['🌸 Fresh energy', '🥗 Colorful meals', '✨ Creative vibes']
+        },
+        Ovulatory: {
+          kaomoji: '♡(˶˃ ᵕ ˂˶)♡ Peak Sparkle ✨',
+          badge: 'Ovulatory ✨',
+          body: 'You are shining at mid-cycle! Energy and confidence often feel highest right now—stay hydrated and enjoy movement that makes you smile.',
+          tips: ['💧 Extra water', '☀️ Sunny walk', '🎀 Social sparkle']
+        },
+        Luteal: {
+          kaomoji: '(っ˘ω˘ς)♡ Gentle Wind-Down 🍵',
+          badge: 'Luteal 🌙',
+          body: 'Your body is slowing down before your next cycle. Cravings or tender moods are super normal—keep cozy snacks handy and be extra gentle with yourself.',
+          tips: ['🍵 Chamomile & rest', '🍰 Balanced snacks', 'つ♡⊂ Self-kindness']
+        },
+        Default: {
+          kaomoji: '♡(˶˃ ᵕ ˂˶)♡ Cozy Vibes ✨',
+          badge: 'Ready 🌸',
+          body: 'Welcome to your lace-trimmed safe corner! Log your period days, moods, and diary notes to unlock personalized countdowns and phase tips.',
+          tips: ['💧 Stay hydrated', '🧸 Cozy rest', '💌 Dear Diary']
+        }
+      };
+
+      // ---------------------------------------------------------
+      // Date Utilities (Local YYYY-MM-DD)
+      // ---------------------------------------------------------
+      function toDateStr(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateStr(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function addDays(dateStr, days) {
+        const d = parseDateStr(dateStr);
+        d.setDate(d.getDate() + days);
+        return toDateStr(d);
+      }
+
+      function diffDays(startStr, endStr) {
+        const a = parseDateStr(startStr);
+        const b = parseDateStr(endStr);
+        const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+        return Math.round((utcB - utcA) / 86400000);
+      }
+
+      function formatNiceDate(dateStr, includeYear = false) {
+        const d = parseDateStr(dateStr);
+        const opts = { month: 'short', day: 'numeric' };
+        if (includeYear) opts.year = 'numeric';
+        return d.toLocaleDateString('en-US', opts);
+      }
+
+      function formatFullDateTitle(dateStr) {
+        const d = parseDateStr(dateStr);
+        return d.toLocaleDateString('en-US', {
+          weekday: 'long',
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric'
+        });
+      }
+
+      // ---------------------------------------------------------
+      // State & LocalStorage Persistence
+      // ---------------------------------------------------------
+      const TODAY_STR = toDateStr(new Date());
+
+      let state = {
+        settings: {
+          theme: 'strawberry',
+          defaultCycleLength: 28,
+          defaultPeriodLength: 5,
+        },
+        logs: {}
+      };
+
+      let viewDate = new Date();
+      let activeLogDateStr = TODAY_STR;
+      let draftLog = { flow: 'none', moods: [], symptoms: [], notes: '' };
+      let draftTheme = 'strawberry';
+      let cheerIndex = -1;
+
+      function applyTheme(themeName) {
+        const validThemes = ['strawberry', 'matcha', 'lavender'];
+        const chosen = validThemes.includes(themeName) ? themeName : 'strawberry';
+        document.documentElement.setAttribute('data-theme', chosen);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('berrybloom_kawaii_tracker_v1');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.settings = {
+                theme: parsed.settings?.theme || 'strawberry',
+                defaultCycleLength: Number(parsed.settings?.defaultCycleLength) || 28,
+                defaultPeriodLength: Number(parsed.settings?.defaultPeriodLength) || 5,
+              };
+              state.logs = parsed.logs && typeof parsed.logs === 'object' ? parsed.logs : {};
+            }
+          }
+        } catch (err) {
+          console.error('Could not load saved data:', err);
+        }
+        applyTheme(state.settings.theme);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Could not save data:', err);
+          showToast('Oops! Storage is full (｡•́︿•̀｡)');
+        }
+      }
+
+      // ---------------------------------------------------------
+      // Cycle Prediction & Statistics Engine
+      // ---------------------------------------------------------
+      function isPeriodFlow(flow) {
+        return ['spotting', 'light', 'medium', 'heavy'].includes(flow);
+      }
+
+      function getFlowIcon(flow) {
+        const found = FLOW_LEVELS.find(f => f.id === flow);
+        return found ? found.icon : '♡';
+      }
+
+      function computeCyclesAndPredictions() {
+        const periodDates = Object.keys(state.logs)
+          .filter(d => isPeriodFlow(state.logs[d]?.flow))
+          .sort();
+
+        // Group bleeding days separated by <= 2 days into episodes
+        const periods = [];
+        for (const d of periodDates) {
+          if (periods.length === 0) {
+            periods.push({ start: d, end: d, days: [d] });
+          } else {
+            const last = periods[periods.length - 1];
+            if (diffDays(last.end, d) <= 2) {
+              last.end = d;
+              last.days.push(d);
+            } else {
+              periods.push({ start: d, end: d, days: [d] });
+            }
+          }
+        }
+
+        const cycles = periods.map((p, idx) => {
+          const periodLength = diffDays(p.start, p.end) + 1;
+          const nextPeriod = periods[idx + 1];
+          const cycleLength = nextPeriod ? diffDays(p.start, nextPeriod.start) : null;
+          return {
+            start: p.start,
+            end: p.end,
+            periodLength,
+            cycleLength,
+            isCurrent: idx === periods.length - 1
+          };
+        });
+
+        const completedCycleLengths = cycles
+          .map(c => c.cycleLength)
+          .filter(len => len !== null && len >= 15 && len <= 60);
+
+        const hasCustomCycleAvg = completedCycleLengths.length >= 1;
+        const avgCycleLength = hasCustomCycleAvg
+          ? Math.round(completedCycleLengths.reduce((a, b) => a + b, 0) / completedCycleLengths.length)
+          : state.settings.defaultCycleLength;
+
+        const hasCustomPeriodAvg = cycles.length >= 1;
+        const avgPeriodLength = hasCustomPeriodAvg
+          ? Math.max(2, Math.round(cycles.reduce((a, c) => a + c.periodLength, 0) / cycles.length))
+          : state.settings.defaultPeriodLength;
+
+        const predictedPeriodSet = new Set();
+        const predictedOvulationSet = new Set();
+        let currentCycleDay = null;
+        let daysUntilNextPeriod = null;
+        let currentPhase = 'Default';
+        let nextPeriodStart = null;
+
+        if (periods.length > 0) {
+          const latestPeriod = periods[periods.length - 1];
+          const daysSinceLatestStart = diffDays(latestPeriod.start, TODAY_STR);
+
+          if (daysSinceLatestStart >= 0) {
+            currentCycleDay = daysSinceLatestStart + 1;
+          }
+
+          // Project next 3 future cycles
+          for (let i = 1; i <= 3; i++) {
+            const projStart = addDays(latestPeriod.start, avgCycleLength * i);
+            if (i === 1) nextPeriodStart = projStart;
+
+            for (let d = 0; d < avgPeriodLength; d++) {
+              const pDay = addDays(projStart, d);
+              if (!periodDates.includes(pDay)) {
+                predictedPeriodSet.add(pDay);
+              }
+            }
+
+            // Estimated ovulation / high-energy window
+            const ovulationPeakOffset = Math.max(10, avgCycleLength - 14);
+            const cycleBaseStart = addDays(latestPeriod.start, avgCycleLength * (i - 1));
+            for (let o = -2; o <= 1; o++) {
+              const ovDay = addDays(cycleBaseStart, ovulationPeakOffset + o);
+              if (!periodDates.includes(ovDay) && !predictedPeriodSet.has(ovDay)) {
+                predictedOvulationSet.add(ovDay);
+              }
+            }
+          }
+
+          if (nextPeriodStart) {
+            daysUntilNextPeriod = diffDays(TODAY_STR, nextPeriodStart);
+          }
+
+          if (currentCycleDay !== null) {
+            const todayIsLoggedPeriod = isPeriodFlow(state.logs[TODAY_STR]?.flow);
+            const ovulationDay = Math.max(10, avgCycleLength - 14);
+
+            if (todayIsLoggedPeriod || currentCycleDay <= avgPeriodLength) {
+              currentPhase = 'Menstrual';
+            } else if (currentCycleDay < ovulationDay - 2) {
+              currentPhase = 'Follicular';
+            } else if (currentCycleDay <= ovulationDay + 2) {
+              currentPhase = 'Ovulatory';
+            } else {
+              currentPhase = 'Luteal';
+            }
+          }
+        }
+
+        return {
+          periodDatesSet: new Set(periodDates),
+          cycles,
+          avgCycleLength,
+          avgPeriodLength,
+          hasCustomCycleAvg,
+          hasCustomPeriodAvg,
+          currentCycleDay,
+          daysUntilNextPeriod,
+          currentPhase,
+          predictedPeriodSet,
+          predictedOvulationSet
+        };
+      }
+
+      // ---------------------------------------------------------
+      // Rendering Functions
+      // ---------------------------------------------------------
+      function renderAll() {
+        const analysis = computeCyclesAndPredictions();
+        renderDashboard(analysis);
+        renderCalendar(analysis);
+        renderStatsAndHistory(analysis);
+      }
+
+      function renderDashboard(analysis) {
+        const { currentCycleDay, daysUntilNextPeriod, currentPhase } = analysis;
+
+        document.getElementById('todayDateLabel').textContent = `୨୧ ${formatFullDateTitle(TODAY_STR)} ୨୧`;
+
+        const heroCycleDayEl = document.getElementById('heroCycleDay');
+        const heroPhaseBadgeEl = document.getElementById('heroPhaseBadge');
+        const heroHeadlineEl = document.getElementById('heroHeadline');
+        const heroSubtextEl = document.getElementById('heroSubtext');
+        const quickPeriodBtn = document.getElementById('quickPeriodToggleBtn');
+
+        const todayLogged = isPeriodFlow(state.logs[TODAY_STR]?.flow);
+        if (todayLogged) {
+          quickPeriodBtn.textContent = '✓ Period Logged 🎀♡';
+          quickPeriodBtn.className = 'px-4 py-3 rounded-2xl bg-primary text-white font-extrabold text-sm shadow-ribbon transition-all active:scale-95';
+        } else {
+          quickPeriodBtn.textContent = 'Log Period Today 🎀';
+          quickPeriodBtn.className = 'px-4 py-3 rounded-2xl bg-primaryLight hover:brightness-95 text-primary font-extrabold text-sm border-2 border-dashed border-primary/70 transition-all active:scale-95';
+        }
+
+        const companion = PHASE_COMPANION[currentPhase] || PHASE_COMPANION.Default;
+
+        if (currentCycleDay !== null) {
+          heroCycleDayEl.textContent = `Day ${currentCycleDay} ♡`;
+          heroPhaseBadgeEl.textContent = companion.badge;
+
+          if (daysUntilNextPeriod > 1) {
+            heroHeadlineEl.textContent = `Next period in ~${daysUntilNextPeriod} days 🌸`;
+            heroSubtextEl.textContent = `You're in your ${currentPhase.toLowerCase()} phase! Tap any calendar date to add moods or diary notes つ♡⊂`;
+          } else if (daysUntilNextPeriod === 1) {
+            heroHeadlineEl.textContent = 'Next period estimated tomorrow 🌸';
+            heroSubtextEl.textContent = 'Keep your cozy pouch & favorite snacks close by today 🧸🎀';
+          } else if (daysUntilNextPeriod === 0) {
+            heroHeadlineEl.textContent = 'Period estimated to start today 🌸';
+            heroSubtextEl.textContent = 'Whenever it arrives, tap "Log Period Today 🎀" to update your cycle!';
+          } else {
+            const lateBy = Math.abs(daysUntilNextPeriod);
+            heroHeadlineEl.textContent = `~${lateBy} ${lateBy === 1 ? 'day' : 'days'} past estimate 🌸`;
+            heroSubtextEl.textContent = 'Cycles naturally wiggle around! Log your period whenever it starts つ♡⊂';
+          }
+        } else {
+          heroCycleDayEl.textContent = 'Day 1? ♡';
+          heroPhaseBadgeEl.textContent = 'Cozy Start 🌸';
+          heroHeadlineEl.textContent = 'Welcome to BerryBloom ♡';
+          heroSubtextEl.textContent = 'Tap "Log Period Today 🎀" or pick a date on the lace calendar to begin つ♡⊂';
+        }
+
+        // Update Phase Companion Card
+        document.getElementById('wellnessPhaseName').textContent =
+          currentPhase === 'Default' ? 'Daily Hug ♡' : `${currentPhase} Phase`;
+
+        if (cheerIndex === -1) {
+          document.getElementById('wellnessKaomoji').textContent = companion.kaomoji;
+          document.getElementById('buddyCheerCaption').textContent = '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ Tap buddy for a cute cheer!';
+        }
+
+        document.getElementById('wellnessBody').textContent = companion.body;
+
+        const tipsContainer = document.getElementById('wellnessTipsList');
+        tipsContainer.innerHTML = companion.tips
+          .map(tip => `<span class="text-xs font-extrabold bg-primaryLight/80 text-cocoa px-3 py-1.5 rounded-full border border-borderSoft">${tip}</span>`)
+          .join('');
+      }
+
+      function renderCalendar(analysis) {
+        const year = viewDate.getFullYear();
+        const month = viewDate.getMonth();
+
+        const monthLabel = new Date(year, month, 1).toLocaleDateString('en-US', {
+          month: 'long',
+          year: 'numeric'
+        });
+        document.getElementById('calendarMonthYear').innerHTML = `<span>${monthLabel}</span> <span class="text-primary">🎀</span>`;
+
+        const firstDayOfWeek = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        const grid = document.getElementById('calendarGrid');
+        grid.innerHTML = '';
+
+        // Leading empty slots
+        for (let i = 0; i < firstDayOfWeek; i++) {
+          const emptyCell = document.createElement('div');
+          emptyCell.className = 'aspect-square';
+          grid.appendChild(emptyCell);
+        }
+
+        // Render each day bubble
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const log = state.logs[dateStr];
+          const isToday = dateStr === TODAY_STR;
+          const isLoggedPeriod = analysis.periodDatesSet.has(dateStr);
+          const isPredictedPeriod = analysis.predictedPeriodSet.has(dateStr);
+          const isOvulation = analysis.predictedOvulationSet.has(dateStr);
+
+          const hasExtraDetails = Boolean(
+            (log?.moods && log.moods.length > 0) ||
+            (log?.symptoms && log.symptoms.length > 0) ||
+            (log?.notes && log.notes.trim().length > 0)
+          );
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-label', `${formatFullDateTitle(dateStr)}${isLoggedPeriod ? ', logged period' : ''}`);
+
+          let classes = 'cal-day aspect-square rounded-2xl sm:rounded-3xl flex flex-col items-center justify-center relative text-xs sm:text-sm font-extrabold focus:outline-none focus:ring-2 focus:ring-primary/50 ';
+
+          if (isLoggedPeriod) {
+            classes += 'bg-primary text-white shadow-bubbly border border-white/40 ';
+          } else if (isPredictedPeriod) {
+            classes += 'bg-primaryLight/80 text-primary border-2 border-dashed border-primary ';
+          } else if (isOvulation) {
+            classes += 'bg-accentSoft text-accentText border border-borderSoft ';
+          } else {
+            classes += 'bg-cardBg/90 hover:bg-primaryLight/60 text-cocoa border border-borderSoft/80 ';
+          }
+
+          if (isToday) {
+            classes += isLoggedPeriod
+              ? 'ring-2 ring-offset-2 ring-cocoa '
+              : 'ring-2 ring-primary ';
+          }
+
+          btn.className = classes;
+
+          // Day number
+          const numSpan = document.createElement('span');
+          numSpan.className = 'leading-none';
+          numSpan.textContent = day;
+          btn.appendChild(numSpan);
+
+          // Kawaii sticker/icon row beneath date number
+          const badgeRow = document.createElement('div');
+          badgeRow.className = 'flex items-center justify-center gap-0.5 mt-0.5 h-3.5 text-[10px] leading-none';
+
+          if (isLoggedPeriod) {
+            const flowEmoji = document.createElement('span');
+            flowEmoji.textContent = `♡${getFlowIcon(log?.flow)}`;
+            badgeRow.appendChild(flowEmoji);
+          } else if (isPredictedPeriod) {
+            const blossom = document.createElement('span');
+            blossom.textContent = '🌸';
+            badgeRow.appendChild(blossom);
+          } else if (isOvulation) {
+            const sparkle = document.createElement('span');
+            sparkle.textContent = '✨';
+            badgeRow.appendChild(sparkle);
+          }
+
+          if (hasExtraDetails) {
+            const noteDot = document.createElement('span');
+            noteDot.className = `w-1.5 h-1.5 rounded-full ${isLoggedPeriod ? 'bg-white' : 'bg-cocoa'}`;
+            badgeRow.appendChild(noteDot);
+          }
+
+          btn.appendChild(badgeRow);
+
+          btn.addEventListener('click', () => openLogModal(dateStr));
+          grid.appendChild(btn);
+        }
+      }
+
+      function renderStatsAndHistory(analysis) {
+        const {
+          cycles,
+          avgCycleLength,
+          avgPeriodLength,
+          hasCustomCycleAvg,
+          hasCustomPeriodAvg
+        } = analysis;
+
+        document.getElementById('avgCycleLengthVal').textContent = avgCycleLength;
+        document.getElementById('avgPeriodLengthVal').textContent = avgPeriodLength;
+
+        const badge = document.getElementById('statsSourceBadge');
+        if (hasCustomCycleAvg) {
+          badge.textContent = 'Your logs ♡';
+          badge.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-accentSoft text-accentText border border-borderSoft';
+        } else if (hasCustomPeriodAvg) {
+          badge.textContent = '1 cycle logged';
+          badge.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-primaryLight text-primary border border-borderSoft';
+        } else {
+          badge.textContent = 'Baseline ♡';
+          badge.className = 'text-[11px] font-extrabold px-3 py-1 rounded-full bg-primaryLight text-primary border border-borderSoft';
+        }
+
+        document.getElementById('cycleCountBadge').textContent =
+          `${cycles.length} ${cycles.length === 1 ? 'cycle' : 'cycles'} 🎀`;
+
+        const historyList = document.getElementById('cycleHistoryList');
+        if (cycles.length === 0) {
+          historyList.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-3xl bg-bgBase border-2 border-dashed border-borderSoft">
+              <p class="text-sm font-extrabold text-cocoa">ʕ⸝⸝⸝˙Ⱉ˙ʔ No ribbon logs yet!</p>
+              <p class="text-xs font-semibold text-cocoaMuted mt-1.5">Tap any day on the lace calendar to start tracking つ♡⊂</p>
+            </div>
+          `;
+          return;
+        }
+
+        const reversed = [...cycles].reverse();
+        historyList.innerHTML = reversed.map(c => {
+          const rangeText = c.start === c.end
+            ? formatNiceDate(c.start, true)
+            : `${formatNiceDate(c.start)} – ${formatNiceDate(c.end, true)}`;
+
+          const statusPill = c.isCurrent
+            ? `<span class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-primaryLight text-primary border border-borderSoft">Current 🌸</span>`
+            : `<span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-accentSoft text-accentText border border-borderSoft">${c.cycleLength}d cycle ✨</span>`;
+
+          return `
+            <div class="p-3.5 rounded-3xl bg-bgBase hover:bg-primaryLight/45 border-2 border-dashed border-borderSoft transition-colors flex items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-sm">🎀</span>
+                  <span class="text-sm font-extrabold text-cocoa">${rangeText}</span>
+                </div>
+                <p class="text-xs font-semibold text-cocoaMuted mt-1 pl-5">
+                  Lasted <strong class="font-extrabold text-cocoa">${c.periodLength} ${c.periodLength === 1 ? 'day' : 'days'}</strong> ♡
+                </p>
+              </div>
+              <div class="text-right shrink-0">
+                ${statusPill}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ---------------------------------------------------------
+      // Daily Check-In Modal Logic
+      // ---------------------------------------------------------
+      function openLogModal(dateStr) {
+        activeLogDateStr = dateStr;
+        const existing = state.logs[dateStr] || { flow: 'none', moods: [], symptoms: [], notes: '' };
+        draftLog = {
+          flow: existing.flow || 'none',
+          moods: [...(existing.moods || [])],
+          symptoms: [...(existing.symptoms || [])],
+          notes: existing.notes || ''
+        };
+
+        document.getElementById('logModalDateTitle').textContent =
+          dateStr === TODAY_STR ? `Today • ${formatNiceDate(dateStr, true)} 🌸` : formatFullDateTitle(dateStr);
+
+        document.getElementById('dailyNotesInput').value = draftLog.notes;
+        renderLogModalChips();
+
+        const modal = document.getElementById('logModal');
+        const backdrop = document.getElementById('logModalBackdrop');
+        const panel = document.getElementById('logModalPanel');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-y-6', 'opacity-0');
+        });
+      }
+
+      function closeLogModal() {
+        const modal = document.getElementById('logModal');
+        const backdrop = document.getElementById('logModalBackdrop');
+        const panel = document.getElementById('logModalPanel');
+
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-y-6', 'opacity-0');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 230);
+      }
+
+      function renderLogModalChips() {
+        // Flow Selector with Kaomojis
+        const flowContainer = document.getElementById('flowSelector');
+        flowContainer.innerHTML = FLOW_LEVELS.map(f => {
+          const selected = draftLog.flow === f.id;
+          const activeClass = selected
+            ? 'bg-primary text-white border-primary shadow-bubbly scale-[1.03]'
+            : 'bg-bgBase text-cocoa border-borderSoft hover:bg-primaryLight/55';
+
+          return `
+            <button type="button" data-flow="${f.id}" class="py-2.5 px-1 rounded-2xl border-2 text-center transition-all flex flex-col items-center justify-center gap-1 ${activeClass}">
+              <span class="text-base leading-none">${f.icon}</span>
+              <span class="text-[11px] font-extrabold leading-none">${f.label}</span>
+              <span class="text-[9px] font-bold leading-none opacity-90">${f.kaomoji}</span>
+            </button>
+          `;
+        }).join('');
+
+        flowContainer.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftLog.flow = btn.dataset.flow;
+            renderLogModalChips();
+          });
+        });
+
+        // Mood Chips with Kaomojis
+        const moodContainer = document.getElementById('moodChips');
+        moodContainer.innerHTML = MOOD_OPTIONS.map(m => {
+          const selected = draftLog.moods.includes(m.id);
+          const cls = selected
+            ? 'bg-primaryLight text-primary border-primary font-extrabold shadow-2xs'
+            : 'bg-bgBase text-cocoa border-borderSoft hover:bg-primaryLight/45 font-bold';
+          return `
+            <button type="button" data-mood="${m.id}" class="px-3.5 py-2 rounded-full border-2 text-xs transition-all flex items-center gap-1.5 active:scale-95 ${cls}">
+              <span>${m.id}</span>
+              <span class="text-[11px]">${m.emoji}</span>
+            </button>
+          `;
+        }).join('');
+
+        moodContainer.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.mood;
+            if (draftLog.moods.includes(val)) {
+              draftLog.moods = draftLog.moods.filter(x => x !== val);
+            } else {
+              draftLog.moods.push(val);
+            }
+            renderLogModalChips();
+          });
+        });
+
+        // Symptom Chips
+        const symptomContainer = document.getElementById('symptomChips');
+        symptomContainer.innerHTML = SYMPTOM_OPTIONS.map(s => {
+          const selected = draftLog.symptoms.includes(s.id);
+          const cls = selected
+            ? 'bg-accentSoft text-accentText border-accentText/40 font-extrabold shadow-2xs'
+            : 'bg-bgBase text-cocoa border-borderSoft hover:bg-accentSoft/45 font-bold';
+          return `
+            <button type="button" data-symptom="${s.id}" class="px-3.5 py-2 rounded-full border-2 text-xs transition-all flex items-center gap-1.5 active:scale-95 ${cls}">
+              <span>${s.emoji}</span>
+              <span>${s.id}</span>
+            </button>
+          `;
+        }).join('');
+
+        symptomContainer.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.symptom;
+            if (draftLog.symptoms.includes(val)) {
+              draftLog.symptoms = draftLog.symptoms.filter(x => x !== val);
+            } else {
+              draftLog.symptoms.push(val);
+            }
+            renderLogModalChips();
+          });
+        });
+      }
+
+      function saveCurrentDayLog() {
+        draftLog.notes = document.getElementById('dailyNotesInput').value.trim();
+
+        const isEmpty =
+          draftLog.flow === 'none' &&
+          draftLog.moods.length === 0 &&
+          draftLog.symptoms.length === 0 &&
+          draftLog.notes === '';
+
+        if (isEmpty) {
+          delete state.logs[activeLogDateStr];
+        } else {
+          state.logs[activeLogDateStr] = { ...draftLog };
+        }
+
+        saveState();
+        renderAll();
+        closeLogModal();
+        showToast(`Saved check-in for ${formatNiceDate(activeLogDateStr)} ♡(˶˃ ᵕ ˂˶)♡`);
+      }
+
+      function clearCurrentDayLog() {
+        delete state.logs[activeLogDateStr];
+        saveState();
+        renderAll();
+        closeLogModal();
+        showToast(`Cleared ${formatNiceDate(activeLogDateStr)} 🌸`);
+      }
+
+      // ---------------------------------------------------------
+      // Settings Modal, Coquette Theme Switcher & Demo Data
+      // ---------------------------------------------------------
+      function renderThemeButtons() {
+        document.querySelectorAll('#themeSelector button').forEach(btn => {
+          const isSelected = btn.dataset.themeChoice === draftTheme;
+          if (isSelected) {
+            btn.className = 'p-2.5 rounded-2xl border-2 border-primary bg-primaryLight/75 text-cocoa text-center transition-all flex flex-col items-center gap-1.5 shadow-2xs';
+          } else {
+            btn.className = 'p-2.5 rounded-2xl border-2 border-borderSoft bg-bgBase hover:bg-primaryLight/35 text-cocoaMuted text-center transition-all flex flex-col items-center gap-1.5';
+          }
+        });
+      }
+
+      function openSettingsModal() {
+        draftTheme = state.settings.theme || 'strawberry';
+        renderThemeButtons();
+
+        const cycleSlider = document.getElementById('settingCycleLength');
+        const periodSlider = document.getElementById('settingPeriodLength');
+        cycleSlider.value = state.settings.defaultCycleLength;
+        periodSlider.value = state.settings.defaultPeriodLength;
+
+        document.getElementById('settingCycleLengthDisplay').textContent = `${cycleSlider.value} days`;
+        document.getElementById('settingPeriodLengthDisplay').textContent = `${periodSlider.value} days`;
+        document.getElementById('clearConfirmBox').classList.add('hidden');
+
+        const modal = document.getElementById('settingsModal');
+        const backdrop = document.getElementById('settingsModalBackdrop');
+        const panel = document.getElementById('settingsModalPanel');
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-y-6', 'opacity-0');
+        });
+      }
+
+      function closeSettingsModal() {
+        applyTheme(state.settings.theme);
+
+        const modal = document.getElementById('settingsModal');
+        const backdrop = document.getElementById('settingsModalBackdrop');
+        const panel = document.getElementById('settingsModalPanel');
+
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-y-6', 'opacity-0');
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }, 230);
+      }
+
+      function populateSampleDemoData() {
+        const sampleLogs = {};
+
+        // Cycle 1: started 68 days ago, lasted 5 days
+        const c1Start = addDays(TODAY_STR, -68);
+        ['light', 'heavy', 'medium', 'light', 'spotting'].forEach((flow, idx) => {
+          sampleLogs[addDays(c1Start, idx)] = {
+            flow,
+            moods: idx === 1 ? ['Sleepy', 'Sensitive'] : ['Cozy'],
+            symptoms: idx <= 1 ? ['Cramps', 'Fatigue'] : [],
+            notes: idx === 0 ? 'Dear Diary 💌: Period started! Made warm chamomile tea 🍵' : ''
+          };
+        });
+
+        // Cycle 2: started 40 days ago, lasted 5 days
+        const c2Start = addDays(TODAY_STR, -40);
+        ['medium', 'heavy', 'medium', 'light', 'spotting'].forEach((flow, idx) => {
+          sampleLogs[addDays(c2Start, idx)] = {
+            flow,
+            moods: idx === 0 ? ['Sleepy'] : ['Cozy', 'Happy'],
+            symptoms: idx === 1 ? ['Cramps', 'Bloating'] : [],
+            notes: ''
+          };
+        });
+
+        // Mid-cycle sparkle note
+        sampleLogs[addDays(TODAY_STR, -26)] = {
+          flow: 'none',
+          moods: ['Energetic', 'Happy'],
+          symptoms: ['Glowing'],
+          notes: 'Super bright energy and fun day out with friends! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧'
+        };
+
+        // Cycle 3 (Current): started 11 days ago, lasted 5 days
+        const c3Start = addDays(TODAY_STR, -11);
+        ['light', 'heavy', 'medium', 'light', 'spotting'].forEach((flow, idx) => {
+          sampleLogs[addDays(c3Start, idx)] = {
+            flow,
+            moods: idx <= 1 ? ['Cozy', 'Sensitive'] : ['Happy'],
+            symptoms: idx === 1 ? ['Cramps', 'Sweet Cravings'] : [],
+            notes: idx === 0 ? 'Heating pad + strawberry cake saved the day 🍰🧸' : ''
+          };
+        });
+
+        // Yesterday check-in
+        sampleLogs[addDays(TODAY_STR, -1)] = {
+          flow: 'none',
+          moods: ['Energetic', 'Happy'],
+          symptoms: ['Glowing'],
+          notes: 'Feeling refreshed and cozy today つ♡⊂'
+        };
+
+        state.logs = sampleLogs;
+        saveState();
+        viewDate = new Date();
+        renderAll();
+        closeSettingsModal();
+        showToast('Cute demo data loaded! (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧');
+      }
+
+      // ---------------------------------------------------------
+      // Toast Notification Helper
+      // ---------------------------------------------------------
+      let toastTimeout = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMessage').textContent = msg;
+        toast.classList.remove('opacity-0', '-translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-3');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // ---------------------------------------------------------
+      // Event Listeners
+      // ---------------------------------------------------------
+      function bindEvents() {
+        document.getElementById('logTodayBtn').addEventListener('click', () => {
+          openLogModal(TODAY_STR);
+        });
+
+        document.getElementById('quickPeriodToggleBtn').addEventListener('click', () => {
+          const existing = state.logs[TODAY_STR];
+          if (existing && isPeriodFlow(existing.flow)) {
+            existing.flow = 'none';
+            if (!existing.moods?.length && !existing.symptoms?.length && !existing.notes) {
+              delete state.logs[TODAY_STR];
+            }
+            showToast('Removed period flow for today 🌸');
+          } else {
+            state.logs[TODAY_STR] = {
+              flow: 'medium',
+              moods: existing?.moods || [],
+              symptoms: existing?.symptoms || [],
+              notes: existing?.notes || ''
+            };
+            showToast('Period logged for today つ♡⊂🎀');
+          }
+          cheerIndex = -1;
+          saveState();
+          renderAll();
+        });
+
+        // Interactive Kaomoji Buddy Cheer Button
+        document.getElementById('kaomojiBuddyBtn').addEventListener('click', () => {
+          cheerIndex = (cheerIndex + 1) % KAOMOJI_CHEERS.length;
+          const cheer = KAOMOJI_CHEERS[cheerIndex];
+          document.getElementById('wellnessKaomoji').textContent = cheer.face;
+          document.getElementById('buddyCheerCaption').textContent = `${cheer.sub} (Tap again!)`;
+        });
+
+        // Calendar navigation
+        document.getElementById('prevMonthBtn').addEventListener('click', () => {
+          viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+          renderCalendar(computeCyclesAndPredictions());
+        });
+
+        document.getElementById('nextMonthBtn').addEventListener('click', () => {
+          viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+          renderCalendar(computeCyclesAndPredictions());
+        });
+
+        document.getElementById('todayMonthBtn').addEventListener('click', () => {
+          viewDate = new Date();
+          renderCalendar(computeCyclesAndPredictions());
+        });
+
+        // Daily Log Modal
+        document.getElementById('closeLogModalBtn').addEventListener('click', closeLogModal);
+        document.getElementById('cancelLogModalBtn').addEventListener('click', closeLogModal);
+        document.getElementById('logModalBackdrop').addEventListener('click', closeLogModal);
+        document.getElementById('saveDayLogBtn').addEventListener('click', saveCurrentDayLog);
+        document.getElementById('clearDayLogBtn').addEventListener('click', clearCurrentDayLog);
+
+        // Settings Modal & Live Theme Preview
+        document.getElementById('openSettingsBtn').addEventListener('click', openSettingsModal);
+        document.getElementById('closeSettingsBtn').addEventListener('click', closeSettingsModal);
+        document.getElementById('settingsModalBackdrop').addEventListener('click', closeSettingsModal);
+
+        document.querySelectorAll('#themeSelector button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftTheme = btn.dataset.themeChoice;
+            applyTheme(draftTheme);
+            renderThemeButtons();
+          });
+        });
+
+        const cycleSlider = document.getElementById('settingCycleLength');
+        const periodSlider = document.getElementById('settingPeriodLength');
+
+        cycleSlider.addEventListener('input', () => {
+          document.getElementById('settingCycleLengthDisplay').textContent = `${cycleSlider.value} days`;
+        });
+        periodSlider.addEventListener('input', () => {
+          document.getElementById('settingPeriodLengthDisplay').textContent = `${periodSlider.value} days`;
+        });
+
+        document.getElementById('saveSettingsBtn').addEventListener('click', () => {
+          state.settings.theme = draftTheme;
+          state.settings.defaultCycleLength = Number(cycleSlider.value);
+          state.settings.defaultPeriodLength = Number(periodSlider.value);
+          saveState();
+          applyTheme(state.settings.theme);
+          renderAll();
+          closeSettingsModal();
+          showToast('Coquette settings saved 🎀♡');
+        });
+
+        document.getElementById('loadDemoDataBtn').addEventListener('click', populateSampleDemoData);
+
+        document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+          document.getElementById('clearConfirmBox').classList.remove('hidden');
+        });
+
+        document.getElementById('cancelClearAllBtn').addEventListener('click', () => {
+          document.getElementById('clearConfirmBox').classList.add('hidden');
+        });
+
+        document.getElementById('confirmClearAllBtn').addEventListener('click', () => {
+          state.logs = {};
+          cheerIndex = -1;
+          saveState();
+          renderAll();
+          closeSettingsModal();
+          showToast('All logs cleared 🌸');
+        });
+
+        // Escape key closes modals
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            if (!document.getElementById('logModal').classList.contains('hidden')) {
+              closeLogModal();
+            }
+            if (!document.getElementById('settingsModal').classList.contains('hidden')) {
+              closeSettingsModal();
+            }
+          }
+        });
+      }
+
+      // ---------------------------------------------------------
+      // Boot App
+      // ---------------------------------------------------------
+      loadState();
+      bindEvents();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
